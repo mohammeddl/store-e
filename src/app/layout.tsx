@@ -3,10 +3,12 @@ import { Anton, Fraunces, Manrope, Space_Mono } from "next/font/google";
 import "./globals.css";
 
 import SmoothScroll from "@/components/providers/SmoothScroll";
+import { CartProvider } from "@/components/providers/CartProvider";
 import Cursor from "@/components/ui/Cursor";
 import Preloader from "@/components/ui/Preloader";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import BagDrawer from "@/components/cart/BagDrawer";
 import { site } from "@/data/site";
 
 const fraunces = Fraunces({
@@ -50,11 +52,14 @@ export default function RootLayout({
     >
       <body>
         <SmoothScroll>
-          <Preloader />
-          <Cursor />
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <CartProvider>
+            <Preloader />
+            <Cursor />
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <BagDrawer />
+          </CartProvider>
         </SmoothScroll>
       </body>
     </html>

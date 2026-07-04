@@ -2,15 +2,19 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { formatPrice } from "@/lib/utils";
+import { useCart } from "@/components/providers/CartProvider";
 import { type Product } from "@/data/products";
 
 /**
- * Serotoninn-style card: brush-stroke badge, lips [CLICK] cursor,
- * price → size swap on hover, and an optional hover video.
+ * Serotoninn-style card: brush-stroke badge, [ VIEW ] sun cursor,
+ * price → size swap on hover, optional hover video, working quick-add.
+ * Links to the product detail page.
  */
 export default function ProductCard({ product }: { product: Product }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const { add } = useCart();
 
   const onEnter = () => {
     const video = videoRef.current;
@@ -23,9 +27,15 @@ export default function ProductCard({ product }: { product: Product }) {
     videoRef.current?.pause();
   };
 
+  const onQuickAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    add(product.id);
+  };
+
   return (
-    <a
-      href="#shop"
+    <Link
+      href={`/products/${product.id}`}
       data-cursor-img="/images/cursor-view.png"
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
@@ -61,6 +71,18 @@ export default function ProductCard({ product }: { product: Product }) {
             className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
+        {/* Quick-add bar slides up on hover */}
+        <span
+          role="button"
+          tabIndex={0}
+          onClick={onQuickAdd}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") onQuickAdd(e as unknown as React.MouseEvent);
+          }}
+          className="absolute inset-x-0 bottom-0 z-10 flex translate-y-full items-center justify-center gap-2 bg-ink/90 py-3.5 font-mono text-[11px] font-bold uppercase text-cream backdrop-blur-sm transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 hover:bg-flame"
+        >
+          [ Quick add + ]
+        </span>
       </div>
 
       {/* Info row: name + price ⇄ size label on hover */}
@@ -75,6 +97,6 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }

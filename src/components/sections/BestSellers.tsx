@@ -83,7 +83,7 @@ export default function BestSellers() {
               03. Best sellers
             </h2>
             <a
-              href="#collections"
+              href="/shop"
               className="mt-3 inline-block font-mono text-xs font-bold uppercase transition-colors duration-300 hover:text-flame"
             >
               [ See all ]

@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { navLinks, site } from "@/data/site";
+import { useCart } from "@/components/providers/CartProvider";
+import Magnetic from "@/components/ui/Magnetic";
 
 export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
@@ -16,6 +18,7 @@ export default function Header() {
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { count, openBag } = useCart();
 
   useGSAP(
     () => {
@@ -82,13 +85,13 @@ export default function Header() {
         {/* Desktop nav */}
         <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="link-underline font-mono text-xs font-bold uppercase"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -114,7 +117,7 @@ export default function Header() {
 
         {/* Logo */}
         <Link
-          href="#top"
+          href="/"
           className="absolute left-1/2 -translate-x-1/2 font-heading text-xl tracking-wide uppercase md:text-2xl"
         >
           {site.name}
@@ -125,9 +128,20 @@ export default function Header() {
           <button className="link-underline hidden font-mono text-xs font-bold uppercase sm:inline">
             Search
           </button>
-          <button className="link-underline font-mono text-xs font-bold uppercase transition-colors duration-300 hover:text-flame">
-            Bag.0
-          </button>
+          <Magnetic strength={0.3}>
+            <button
+              onClick={openBag}
+              className="group/bag relative overflow-hidden font-mono text-xs font-bold uppercase"
+            >
+              {/* rolling label: duplicate slides up on hover */}
+              <span className="block transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/bag:-translate-y-full">
+                Bag.{count}
+              </span>
+              <span className="absolute inset-x-0 top-full block text-flame transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/bag:-translate-y-full">
+                Bag.{count}
+              </span>
+            </button>
+          </Magnetic>
         </div>
       </div>
 
@@ -142,14 +156,14 @@ export default function Header() {
         <nav className="flex flex-col gap-2">
           {navLinks.map((link, i) => (
             <div key={link.href} className="overflow-hidden">
-              <a
+              <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="menu-link flex items-baseline gap-4 font-heading text-5xl tracking-tight uppercase"
               >
                 <span className="font-mono text-xs text-flame">0{i + 1}</span>
                 {link.label}
-              </a>
+              </Link>
             </div>
           ))}
         </nav>

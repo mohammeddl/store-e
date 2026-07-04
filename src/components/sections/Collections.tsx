@@ -66,7 +66,7 @@ export default function Collections() {
           </h2>
         </div>
         <a
-          href="#shop"
+          href="/shop"
           className="font-mono text-xs font-bold uppercase transition-colors duration-300 hover:text-flame"
         >
           [ Shop all ]
@@ -78,7 +78,7 @@ export default function Collections() {
         {collections.map((collection, i) => (
           <a
             key={collection.slug}
-            href="#shop"
+            href="/shop"
             data-cursor="Explore"
             className={cn(
               "collection-card group block",

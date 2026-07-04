@@ -8,10 +8,10 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "Collections", href: "#collections" },
-  { label: "Shop", href: "#shop" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Shop all", href: "/shop" },
+  { label: "Collections", href: "/#collections" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const marqueeItems = [
